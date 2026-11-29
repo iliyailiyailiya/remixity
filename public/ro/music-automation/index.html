@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#120c1f" />
+    <title>Automatizare pentru melodii online: viteză, reverb, ecou și EQ în timp · THE REMIXITY</title>
+    <meta name="description" content="Automatizează orice melodie în browser: desenează cum se schimbă viteza, reverbul, ecoul și EQ-ul, mută secțiuni întregi, prinde-le de grila ritmului, apoi exportă MP3 sau WAV. Gratuit, nimic încărcat." />
+    <link rel="canonical" href="https://remixity.app/ro/music-automation/" />
+    <link rel="alternate" hreflang="en" href="https://remixity.app/music-automation/" />
+    <link rel="alternate" hreflang="ru" href="https://remixity.app/ru/music-automation/" />
+    <link rel="alternate" hreflang="ro" href="https://remixity.app/ro/music-automation/" />
+    <link rel="alternate" hreflang="x-default" href="https://remixity.app/music-automation/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="THE REMIXITY" />
+    <meta property="og:locale" content="ro_RO" />
+    <meta property="og:url" content="https://remixity.app/ro/music-automation/" />
+    <meta property="og:title" content="Automatizare pentru melodii online: viteză, reverb, ecou și EQ în timp · THE REMIXITY" />
+    <meta property="og:description" content="Automatizează orice melodie în browser: desenează cum se schimbă viteza, reverbul, ecoul și EQ-ul, mută secțiuni întregi, prinde-le de grila ritmului, apoi exportă MP3 sau WAV. Gratuit, nimic încărcat." />
+    <meta property="og:image" content="https://remixity.app/img/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://remixity.app/img/og.jpg" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://remixity.app/ro/music-automation/", "url": "https://remixity.app/ro/music-automation/", "name": "Automatizare pentru melodii online: viteză, reverb, ecou și EQ în timp · THE REMIXITY", "description": "Automatizează orice melodie în browser: desenează cum se schimbă viteza, reverbul, ecoul și EQ-ul, mută secțiuni întregi, prinde-le de grila ritmului, apoi exportă MP3 sau WAV. Gratuit, nimic încărcat.", "inLanguage": "ro", "isPartOf": {"@id": "https://remixity.app/#website"}, "about": {"@id": "https://remixity.app/#app"}, "primaryImageOfPage": "https://remixity.app/img/app-timeline-ro.webp"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "THE REMIXITY", "item": "https://remixity.app/"}, {"@type": "ListItem", "position": 2, "name": "Cronologie și automatizare", "item": "https://remixity.app/ro/music-automation/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "E gratuit?", "acceptedAnswer": {"@type": "Answer", "text": "Da, fără cont și fără filigran pe sunet."}}, {"@type": "Question", "name": "Merge pe telefon?", "acceptedAnswer": {"@type": "Answer", "text": "Da, cu telefonul pe orizontală. Pe calculator merge în orice fereastră."}}, {"@type": "Question", "name": "Pot automatiza viteza?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Melodia chiar accelerează și încetinește după linia ta, live și în fișierul exportat."}}, {"@type": "Question", "name": "Melodia mea e încărcată undeva?", "acceptedAnswer": {"@type": "Answer", "text": "Nu. Totul e desenat, redat și exportat pe dispozitivul tău."}}]}]}</script>
+    <style>
+      :root { color-scheme: dark; --dim: rgba(255,255,255,.66); --line: rgba(255,255,255,.12); }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; color: #fff; -webkit-text-size-adjust: 100%;
+        font: 400 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: radial-gradient(70% 45% at 15% 0%, #4a2a8a, transparent 70%), radial-gradient(60% 40% at 95% 8%, #2a3f9a, transparent 70%),
+          radial-gradient(60% 40% at 50% 100%, #5a1e46, transparent 70%), #120c1f;
+        background-attachment: fixed;
+      }
+      a { color: #fff; text-underline-offset: 3px; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+      header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: max(16px, env(safe-area-inset-top)) 0 8px; }
+      .brand { color: #fff; text-decoration: none; font-size: .82rem; letter-spacing: .32em; font-weight: 300; white-space: nowrap; }
+      .brand b { font-weight: 800; }
+      .cta { display: inline-block; background: #fff; color: #120c1f; text-decoration: none; font-weight: 750; border-radius: 999px; padding: 12px 22px; }
+      .cta.small { padding: 9px 16px; font-size: .92rem; }
+      .hero { display: grid; gap: 28px; align-items: center; padding: 36px 0 24px; }
+      h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); line-height: 1.05; letter-spacing: -.035em; margin: 0 0 16px; }
+      .lead { font-size: 1.15rem; color: rgba(255,255,255,.85); margin: 0 0 24px; max-width: 34em; }
+      .note { color: var(--dim); font-size: .92rem; margin: 12px 0 0; }
+      img { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+      .hero img, .shot img { max-width: 320px; margin: 0 auto; }
+      .hero img.wide, .shot img.wide { max-width: 760px; border-radius: 18px; }
+      .story .hero img, .story .shot img { max-width: 300px; border-radius: 22px; }
+      figure { margin: 0; }
+      figcaption { color: var(--dim); font-size: .86rem; text-align: center; margin-top: 10px; }
+      h2 { font-size: clamp(1.4rem, 3.4vw, 1.9rem); letter-spacing: -.02em; line-height: 1.15; margin: 0 0 10px; }
+      p { margin: 0 0 12px; color: rgba(255,255,255,.84); }
+      .feature { display: grid; gap: 22px; align-items: center; padding: 34px 0; border-top: 1px solid var(--line); }
+      .card { background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 22px; padding: 22px; margin: 26px 0; }
+      ol { margin: 0; padding-left: 1.3em; } li { margin: 6px 0; }
+      details { border-top: 1px solid var(--line); padding: 12px 0; } details:first-of-type { border-top: 0; }
+      summary { cursor: pointer; font-weight: 650; } details p { margin: 8px 0 0; }
+      .related ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+      .related a { font-weight: 700; display: block; } .related span { color: var(--dim); font-size: .95rem; }
+      footer { border-top: 1px solid var(--line); margin-top: 30px; padding: 22px 0 40px; color: var(--dim); font-size: .92rem; }
+      footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 14px; }
+      footer a { color: rgba(255,255,255,.85); } footer a[aria-current] { color: #fff; font-weight: 700; }
+      .langs { display: flex; gap: 4px; } .langs a { font-size: .8rem; font-weight: 650; text-decoration: none; padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line); color: rgba(255,255,255,.8); }
+      .langs a[aria-current] { background: #fff; color: #120c1f; border-color: #fff; }
+      .top { display: flex; align-items: center; gap: 10px; }
+      @media (max-width: 560px) { header .cta.small { display: none; } } /* the big button is right below */
+      @media (min-width: 820px) {
+        .hero { grid-template-columns: 1.15fr .85fr; padding-top: 56px; }
+        .hero.wide { grid-template-columns: 1fr; }
+        .feature { grid-template-columns: 1fr 1fr; gap: 56px; }
+        .feature.flip > div { order: 2; }
+        .feature.solo { grid-template-columns: 1fr; max-width: 46em; }
+        .feature.wide { max-width: none; }
+      }
+    </style>
+  </head>
+  <body class="">
+    <div class="wrap">
+      <header>
+        <a class="brand" href="/?lang=ro">THE <b>REMIXITY</b></a>
+        <div class="top">
+          <nav class="langs" aria-label="Limbă"><a href="/music-automation/" hreflang="en" lang="en">EN</a><a href="/ru/music-automation/" hreflang="ru" lang="ru">RU</a><a href="/ro/music-automation/" hreflang="ro" lang="ro" aria-current="true">RO</a></nav>
+          <a class="cta small" href="/?lang=ro">Deschide aplicația</a>
+        </div>
+      </header>
+      <main>
+        <section class="hero wide">
+          <div>
+            <h1>Automatizează-ți melodia pe o cronologie</h1>
+            <p class="lead">Fă melodia să încetinească spre refren, reverbul să crească în bridge, filtrul să se deschidă la drop. Cronologia arată melodia pe secțiuni, cu până la cinci benzi de automatizare, ca într-un DAW, iar ce desenezi e ce auzi și exporți.</p>
+            <a class="cta" href="/?lang=ro">Deschide THE REMIXITY, gratuit</a>
+            <p class="note">Merge în browser pe iPhone, Android și calculatoare. Nimic de instalat, nimic încărcat.</p>
+          </div>
+          <figure><img class="wide" src="/img/app-timeline-ro.webp" srcset="/img/app-timeline-ro-sm.webp 844w, /img/app-timeline-ro.webp 1688w" sizes="(min-width: 820px) 760px, 92vw" width="1688" height="780" alt="Cronologia: melodia sus, dedesubt benzi pentru viteză, reverb, ecou și tăierea înaltelor" fetchpriority="high" decoding="async" /><figcaption>Cronologia: melodia sus, dedesubt benzi pentru viteză, reverb, ecou și tăierea înaltelor</figcaption></figure>
+        </section>
+        <section class="feature solo"><div><h2>Până la cinci benzi</h2><p>Adaugă o bandă pentru orice poți regla: viteza, cantitatea, mărimea și tonul reverbului, cantitatea, timpul și repetițiile ecoului, basul, cele patru benzi de EQ, tăierea joaselor și a înaltelor. Fiecare bandă e o linie proprie peste melodie.</p><p>Automatizarea vitezei merge live: melodia chiar accelerează și încetinește în timp ce cântă, cu sau fără «Păstrează tonul».</p></div></section><section class="feature flip solo wide"><div><h2>Desenează punct cu punct sau cu o formă</h2><p>Atinge o bandă ca s-o deschizi mare, peste forma de undă. Atinge de două ori ca să adaugi un punct, trage-l ca să-l muți, atinge-l iar de două ori ca să-l ștergi. Trage de mânerul unui segment ca să-l curbezi.</p><p>Sau desenează o formă pe o porțiune: linie, sinus, triunghi, dinte de fierăstrău sau pătrat, pentru oscilații și efecte ritmice dintr-o mișcare.</p></div><figure class="shot"><img class="wide" src="/img/app-timeline-lane-ro.webp" srcset="/img/app-timeline-lane-ro-sm.webp 844w, /img/app-timeline-lane-ro.webp 1688w" sizes="(min-width: 820px) 760px, 92vw" width="1688" height="780" alt="O bandă deschisă mare, cu punctele și curbele ei peste formă de undă" loading="lazy" decoding="async" /><figcaption>O bandă deschisă mare, cu punctele și curbele ei peste formă de undă</figcaption></figure></section><section class="feature solo"><div><h2>Pe ritm</h2><p>Tempoul și bătaia sunt găsite singure, așa că punctele și tăieturile se prind de măsuri, jumătăți, pătrimi, optimi, șaisprezecimi sau triolete. Dacă primul timp nu e unde trebuie, pune-l cu «Timpul 1 aici».</p><p>Fă zoom și derulează cu degetele sau mouse-ul, iar «Urmărește» oprește-l ca imaginea să stea pe loc cât desenezi.</p></div></section><section class="feature flip solo"><div><h2>Mută secțiuni întregi</h2><p>Împarte melodia la cursor și trage o secțiune în alt loc: refrenul primul, introducerea de două ori, cum vrei. Benzile se mută odată cu ea.</p></div></section><section class="feature solo"><div><h2>Salvat, reversibil, exportat</h2><p>Orice schimbare poate fi anulată. Cronologia se salvează pentru fiecare melodie din bibliotecă și revine când o asculți din nou. Exportă rezultatul ca MP3 sau WAV ori folosește-l într-un mix de două melodii.</p></div></section>
+        <section class="card">
+          <h2>Cum se face</h2>
+          <ol><li>Pornește o melodie în THE REMIXITY și atinge butonul de cronologie de lângă Repetă (pe telefon, întoarce-l pe orizontală).</li><li>Atinge «＋ Automatizare» și alege ce automatizezi.</li><li>Atinge banda, adaugă puncte atingând de două ori și apasă play. Exportă când îți place.</li></ol>
+          <p class="note" style="margin-top:16px"><a class="cta small" href="/?lang=ro">Încearcă acum</a></p>
+        </section>
+        <section class="card">
+          <h2>Întrebări</h2>
+          <details><summary>E gratuit?</summary><p>Da, fără cont și fără filigran pe sunet.</p></details><details><summary>Merge pe telefon?</summary><p>Da, cu telefonul pe orizontală. Pe calculator merge în orice fereastră.</p></details><details><summary>Pot automatiza viteza?</summary><p>Da. Melodia chiar accelerează și încetinește după linia ta, live și în fișierul exportat.</p></details><details><summary>Melodia mea e încărcată undeva?</summary><p>Nu. Totul e desenat, redat și exportat pe dispozitivul tău.</p></details>
+        </section>
+        <section class="card related">
+          <h2>Ce mai poți face cu THE REMIXITY</h2>
+          <ul><li><a href="/ro/audio-editor/">Un editor muzical online, direct în browser</a><span>Editează melodii online: schimbă viteza cu sau fără ton, adaugă reverb și ecou, modelează sunetul cu un EQ cu 5 benzi, taie bucăți, apoi exportă MP3 sau WAV..</span></li><li><a href="/ro/mix-songs/">Mixează melodii ca un DJ, gratuit și în browser</a><span>Mixează melodii online gratuit: tranziții DJ între melodiile din coadă, cu tempo și ritm potrivite, stiluri de crossfade, EQ și filtre, tonalitățile melodiilor și export a două melodii într-un singur MP3.</span></li><li><a href="/ro/slow-reverb/">Generator slowed and reverb, gratuit și online</a><span>Generator slowed and reverb gratuit: încetinește orice melodie, adaugă reverb, fă daycore, sped up sau nightcore, apoi descarcă MP3 320 sau WAV.</span></li></ul>
+        </section>
+      </main>
+      <footer>
+        <nav aria-label="Funcții"><a href="/?lang=ro">THE REMIXITY</a><a href="/ro/slow-reverb/">Slowed + reverb</a><a href="/ro/audio-editor/">Editor audio</a><a href="/ro/music-library/">Bibliotecă și versuri</a><a href="/ro/instagram-story-maker/">Story-uri Instagram</a><a href="/ro/music-card-maker/">Carduri muzicale</a><a href="/ro/mix-songs/">Mixează melodii</a><a href="/ro/music-automation/" aria-current="page">Cronologie și automatizare</a></nav>
+        <p><a href="/privacy?lang=ro">Confidențialitate</a> · <a href="/terms?lang=ro">Termeni</a> · Făcut de <a href="https://instagram.com/iliyabarcari" target="_blank" rel="noopener">@iliyabarcari</a></p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -2146,22 +2146,10 @@ function apply() {
   render();
 }
 
-// ---------- timeline & automation (phase 1, behind ?lab=1) ----------
+// ---------- timeline & automation ----------
 
-const lab = (() => {
-  try {
-    const q = new URLSearchParams(location.search).get('lab');
-    if (q !== null) localStorage.setItem('lab', q === '0' ? '0' : '1');
-    return localStorage.getItem('lab') === '1';
-  } catch {
-    return false;
-  }
-})();
 const timelineEl = $('timeline');
 const tlAdd = $<HTMLSelectElement>('tlAddLane');
-$('openTimeline').hidden = !lab;
-// The same switch in the ⋯ menu (a home-screen app has its own storage, so a
-// ?lab=1 link opened in Safari never reaches it).
 // Playback log (lock-screen bugs): turning it on reloads with the panel.
 const debugBox = $<HTMLInputElement>('labDebug');
 debugBox.checked = debugOn;
@@ -2173,17 +2161,6 @@ debugBox.addEventListener('change', () => {
   }
   location.reload();
 });
-const labBox = $<HTMLInputElement>('labTimeline');
-labBox.checked = lab;
-labBox.addEventListener('change', () => {
-  try {
-    localStorage.setItem('lab', labBox.checked ? '1' : '0');
-  } catch {
-    /* storage blocked: on for this visit only */
-  }
-  $('openTimeline').hidden = !labBox.checked;
-});
-
 const laneName = (param: AutoParam) => (param === 'ratio' ? t('speed') : t(AUTO_PARAMS[param].label as Parameters<typeof t>[0]));
 
 function fillLaneMenu() {
@@ -2823,6 +2800,7 @@ if (import.meta.env.DEV) {
     touchAutomation: () => (autoDirty = true),
     nowPlaying: () => nowPlaying.active,
     planNext,
+    timeline,
     get grid() {
       return playingGrid();
     },

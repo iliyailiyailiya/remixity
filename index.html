@@ -172,6 +172,7 @@
             <li><a href="/instagram-story-maker/" data-feature="instagram-story-maker" data-i18n="featStory"></a></li>
             <li><a href="/music-card-maker/" data-feature="music-card-maker" data-i18n="featCard"></a></li>
             <li><a href="/mix-songs/" data-feature="mix-songs" data-i18n="featMix"></a></li>
+            <li><a href="/music-automation/" data-feature="music-automation" data-i18n="featAuto"></a></li>
           </ul>
         </nav>
         <p class="fine legal"><a href="/privacy" data-i18n="privacyLink"></a> · <a href="/terms" data-i18n="termsLink"></a></p>
@@ -232,7 +233,7 @@
         <button id="repeatBtn" class="icon-btn toggle" data-i18n-aria="repeat" aria-label="Repeat" aria-pressed="false">
           <svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3" /><path d="M4 11V9a3 3 0 0 1 3-3h13" /><path d="M7 21l-3-3 3-3" /><path d="M20 13v2a3 3 0 0 1-3 3H4" /></svg>
         </button>
-        <button id="openTimeline" class="icon-btn" hidden data-i18n-aria="timeline" aria-label="Timeline">
+        <button id="openTimeline" class="icon-btn" data-i18n-aria="timeline" aria-label="Timeline">
           <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /><path d="M4 15l4-5 4 3 4-6 4 4" /></svg>
         </button>
         <button id="openMix" class="icon-btn mix-btn" data-i18n-aria="mixTitle" aria-label="Mix">
@@ -664,12 +665,6 @@
 
         <div class="card">
           <h3 data-i18n="labCard"></h3>
-          <label class="switch">
-            <input id="labTimeline" type="checkbox" />
-            <span class="track"><i></i></span>
-            <span data-i18n="labTimeline"></span>
-          </label>
-          <p class="hint" data-i18n="labTimelineHint"></p>
           <label class="switch">
             <input id="labDebug" type="checkbox" />
             <span class="track"><i></i></span>

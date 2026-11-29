@@ -274,3 +274,5 @@ you land on it, the Mix sheet, the Mix editor, the timeline (only once the
 phone is sideways), library, export, story. ⋯ → Help → "Show the tutorial
 again" forgets them all. `localStorage.tour = 'off'` switches them off (the
 screenshot script does).
+
+Timeline out of beta (Nov 29): the button shows for everyone; the ⋯ Beta card keeps only the playback log. Page /music-automation/ (EN/RU/RO) with landscape screenshots (app-timeline, app-timeline-lane; ONLY=timeline node scripts/shots.mjs).

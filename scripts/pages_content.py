@@ -80,7 +80,7 @@ EN = [
       ("Which file types can I edit?", "MP3, WAV, FLAC, M4A, AAC, OGG, Opus and AIFF, as far as your browser can decode them (most can)."),
       ("Will the quality drop?", "The audio is processed in 32-bit float and exported as MP3 320 kbps or lossless WAV."),
     ],
-    "related": ["slow-reverb", "music-library", "music-card-maker"],
+    "related": ["music-automation", "mix-songs", "slow-reverb"],
   },
   {
     "slug": "music-library",
@@ -265,7 +265,7 @@ RU = [
       ("Какие файлы можно редактировать?", "MP3, WAV, FLAC, M4A, AAC, OGG, Opus и AIFF, всё, что умеет открыть твой браузер (почти все умеют)."),
       ("Качество не упадёт?", "Звук обрабатывается с 32-битной точностью и сохраняется в MP3 320 кбит/с или в WAV без потерь."),
     ],
-    "related": ["slow-reverb", "music-library", "music-card-maker"],
+    "related": ["music-automation", "mix-songs", "slow-reverb"],
   },
   {
     "slug": "music-library",
@@ -450,7 +450,7 @@ RO = [
       ("Ce tipuri de fișiere pot edita?", "MP3, WAV, FLAC, M4A, AAC, OGG, Opus și AIFF, atât cât le poate deschide browserul tău (majoritatea pot)."),
       ("Scade calitatea?", "Sunetul e procesat cu precizie de 32 de biți și exportat ca MP3 320 kbps sau WAV fără pierderi."),
     ],
-    "related": ["slow-reverb", "music-library", "music-card-maker"],
+    "related": ["music-automation", "mix-songs", "slow-reverb"],
   },
   {
     "slug": "music-library",
@@ -618,7 +618,7 @@ EN.append({
       ("Can I skip the transition between two songs?", "Yes. Open that transition and choose Off: those two play back to back, every other transition still mixes."),
       ("Is my music uploaded?", "No. Tempo, key and the mix are all worked out on your device."),
     ],
-    "related": ["slow-reverb", "music-library", "audio-editor"],
+    "related": ["music-automation", "slow-reverb", "music-library"],
 })
 
 RU.append({
@@ -705,4 +705,133 @@ RO.append({
       ("Muzica mea e încărcată undeva?", "Nu. Tempoul, tonalitatea și mixul sunt calculate pe dispozitivul tău."),
     ],
     "related": ["slow-reverb", "music-library", "audio-editor"],
+})
+
+
+# ---------- Timeline & automation ----------
+
+EN.append({
+    "slug": "music-automation",
+    "nav": "Timeline & automation",
+    "title": "Song Automation Online: Draw Speed, Reverb, Echo & EQ Changes · THE REMIXITY",
+    "desc": "Automate any song in your browser: draw how the speed, reverb, echo and EQ change over time, move whole sections, snap to the beat grid, then export MP3 or WAV. Free, nothing uploaded.",
+    "h1": "Automate your song on a timeline",
+    "lead": "Make the song slow down into the chorus, let the reverb swell in the bridge, open the filter on the drop. The timeline shows your song in sections with up to five automation lanes, like a DAW, and what you draw is what you hear and export.",
+    "hero": ("app-timeline", "The timeline: the song on top, with lanes for speed, reverb, echo and a high cut drawn below"),
+    "sections": [
+      ("Up to five lanes", [
+        "Add a lane for anything you can turn: the speed, the reverb's amount, size and tone, the echo's amount, time and feedback, the bass, the four EQ bands, and the low and high cut. Each lane is its own line over the song.",
+        "Speed automation plays live: the song really speeds up and slows down as it plays, with or without Keep pitch.",
+      ], None),
+      ("Draw it point by point, or with a shape", [
+        "Tap a lane to open it big, over the song's waveform. Double-tap to add a point, drag it to move it, double-tap it again to delete it. Pull a segment's handle to bend it into a curve.",
+        "Or draw a shape across a stretch of the song: a line, a sine, a triangle, a saw or a square, for wobbles and rhythmic effects in one move.",
+      ], ("app-timeline-lane", "One lane open big, with its points and curves over the waveform")),
+      ("On the beat", [
+        "The tempo and the beat are found for you, so points and cuts snap to bars, halves, quarters, eighths, sixteenths or triplets. If the first beat is off, set it with Beat 1 here.",
+        "Zoom and scroll with your fingers or the mouse, and turn Follow off so the view stays put while you draw.",
+      ], None),
+      ("Move whole sections", [
+        "Split the song at the playhead and drag a section to a new place: the chorus first, the intro twice, whatever you like. The lanes move with it.",
+      ], None),
+      ("Saved, undoable, exported", [
+        "Every change can be undone. The timeline is saved for each song in your library and comes back when you play it again. Export the result as MP3 or WAV, or use it in a mix of two songs.",
+      ], None),
+    ],
+    "steps": [
+      "Play a song in THE REMIXITY and tap the timeline button next to Repeat (on a phone, turn it sideways).",
+      "Tap ＋ Automation and pick what to automate.",
+      "Tap the lane, double-tap to add points, and press play to hear it. Export when you're happy.",
+    ],
+    "faq": [
+      ("Is it free?", "Yes, with no account and no watermark on the audio."),
+      ("Does it work on a phone?", "Yes, with the phone on its side. On a computer it works in any window."),
+      ("Can I automate the speed?", "Yes. The song really speeds up and slows down along your line, live and in the exported file."),
+      ("Is my song uploaded?", "No. Everything is drawn, played and exported on your device."),
+    ],
+    "related": ["audio-editor", "mix-songs", "slow-reverb"],
+})
+
+RU.append({
+    "slug": "music-automation",
+    "nav": "Таймлайн и автоматизация",
+    "title": "Автоматизация песни онлайн: скорость, реверб, эхо и EQ во времени · THE REMIXITY",
+    "desc": "Автоматизируй любую песню в браузере: нарисуй, как меняются скорость, реверб, эхо и EQ, двигай части песни, привязывай к сетке битов и экспортируй MP3 или WAV. Бесплатно, ничего не загружается.",
+    "h1": "Автоматизация песни на таймлайне",
+    "lead": "Пусть песня замедляется к припеву, реверб растёт в бридже, а фильтр открывается на дропе. Таймлайн показывает песню по частям и до пяти дорожек автоматизации, как в DAW, и что ты нарисуешь, то и услышишь и экспортируешь.",
+    "hero": ("app-timeline", "Таймлайн: песня сверху, под ней дорожки скорости, реверба, эха и среза высоких"),
+    "sections": [
+      ("До пяти дорожек", [
+        "Добавь дорожку для всего, что можно крутить: скорость, количество, размер и тон реверба, количество, время и повторы эха, бас, четыре полосы EQ, срез низких и высоких. Каждая дорожка — своя линия поверх песни.",
+        "Автоматизация скорости работает вживую: песня правда ускоряется и замедляется во время игры, с «Сохранить тон» или без.",
+      ], None),
+      ("Рисуй по точкам или фигурой", [
+        "Нажми на дорожку, чтобы открыть её крупно поверх волны песни. Двойное нажатие добавляет точку, перетаскивание двигает её, ещё одно двойное нажатие удаляет. Потяни за ручку отрезка, чтобы изогнуть его.",
+        "Или нарисуй фигуру на участке песни: линия, синус, треугольник, пила или меандр — для качаний и ритмичных эффектов одним движением.",
+      ], ("app-timeline-lane", "Одна дорожка крупно, с точками и кривыми поверх волны")),
+      ("Точно в бит", [
+        "Темп и бит находятся сами, так что точки и разрезы прилипают к тактам, половинам, четвертям, восьмым, шестнадцатым или триолям. Если первая доля не там, поставь её кнопкой «Здесь первая доля».",
+        "Масштабируй и листай пальцами или мышью, а «Следовать» выключи, чтобы вид не уезжал, пока рисуешь.",
+      ], None),
+      ("Двигай целые части", [
+        "Разрежь песню в месте курсора и перетащи часть на новое место: припев в начало, вступление дважды — как хочешь. Дорожки едут вместе с ней.",
+      ], None),
+      ("Сохраняется, отменяется, экспортируется", [
+        "Любое изменение можно отменить. Таймлайн сохраняется для каждой песни библиотеки и возвращается, когда включаешь её снова. Экспортируй результат в MP3 или WAV или используй в сведении двух песен.",
+      ], None),
+    ],
+    "steps": [
+      "Включи песню в THE REMIXITY и нажми кнопку таймлайна рядом с повтором (на телефоне поверни его боком).",
+      "Нажми «＋ Автоматизация» и выбери, что автоматизировать.",
+      "Нажми на дорожку, добавь точки двойным нажатием и включи воспроизведение. Экспортируй, когда понравится.",
+    ],
+    "faq": [
+      ("Это бесплатно?", "Да, без аккаунта и без водяных знаков на звуке."),
+      ("Работает на телефоне?", "Да, когда телефон повёрнут боком. На компьютере — в любом окне."),
+      ("Можно автоматизировать скорость?", "Да. Песня правда ускоряется и замедляется по твоей линии — вживую и в экспортированном файле."),
+      ("Моя песня куда-то загружается?", "Нет. Всё рисуется, играет и экспортируется на твоём устройстве."),
+    ],
+    "related": ["audio-editor", "mix-songs", "slow-reverb"],
+})
+
+RO.append({
+    "slug": "music-automation",
+    "nav": "Cronologie și automatizare",
+    "title": "Automatizare pentru melodii online: viteză, reverb, ecou și EQ în timp · THE REMIXITY",
+    "desc": "Automatizează orice melodie în browser: desenează cum se schimbă viteza, reverbul, ecoul și EQ-ul, mută secțiuni întregi, prinde-le de grila ritmului, apoi exportă MP3 sau WAV. Gratuit, nimic încărcat.",
+    "h1": "Automatizează-ți melodia pe o cronologie",
+    "lead": "Fă melodia să încetinească spre refren, reverbul să crească în bridge, filtrul să se deschidă la drop. Cronologia arată melodia pe secțiuni, cu până la cinci benzi de automatizare, ca într-un DAW, iar ce desenezi e ce auzi și exporți.",
+    "hero": ("app-timeline", "Cronologia: melodia sus, dedesubt benzi pentru viteză, reverb, ecou și tăierea înaltelor"),
+    "sections": [
+      ("Până la cinci benzi", [
+        "Adaugă o bandă pentru orice poți regla: viteza, cantitatea, mărimea și tonul reverbului, cantitatea, timpul și repetițiile ecoului, basul, cele patru benzi de EQ, tăierea joaselor și a înaltelor. Fiecare bandă e o linie proprie peste melodie.",
+        "Automatizarea vitezei merge live: melodia chiar accelerează și încetinește în timp ce cântă, cu sau fără «Păstrează tonul».",
+      ], None),
+      ("Desenează punct cu punct sau cu o formă", [
+        "Atinge o bandă ca s-o deschizi mare, peste forma de undă. Atinge de două ori ca să adaugi un punct, trage-l ca să-l muți, atinge-l iar de două ori ca să-l ștergi. Trage de mânerul unui segment ca să-l curbezi.",
+        "Sau desenează o formă pe o porțiune: linie, sinus, triunghi, dinte de fierăstrău sau pătrat, pentru oscilații și efecte ritmice dintr-o mișcare.",
+      ], ("app-timeline-lane", "O bandă deschisă mare, cu punctele și curbele ei peste formă de undă")),
+      ("Pe ritm", [
+        "Tempoul și bătaia sunt găsite singure, așa că punctele și tăieturile se prind de măsuri, jumătăți, pătrimi, optimi, șaisprezecimi sau triolete. Dacă primul timp nu e unde trebuie, pune-l cu «Timpul 1 aici».",
+        "Fă zoom și derulează cu degetele sau mouse-ul, iar «Urmărește» oprește-l ca imaginea să stea pe loc cât desenezi.",
+      ], None),
+      ("Mută secțiuni întregi", [
+        "Împarte melodia la cursor și trage o secțiune în alt loc: refrenul primul, introducerea de două ori, cum vrei. Benzile se mută odată cu ea.",
+      ], None),
+      ("Salvat, reversibil, exportat", [
+        "Orice schimbare poate fi anulată. Cronologia se salvează pentru fiecare melodie din bibliotecă și revine când o asculți din nou. Exportă rezultatul ca MP3 sau WAV ori folosește-l într-un mix de două melodii.",
+      ], None),
+    ],
+    "steps": [
+      "Pornește o melodie în THE REMIXITY și atinge butonul de cronologie de lângă Repetă (pe telefon, întoarce-l pe orizontală).",
+      "Atinge «＋ Automatizare» și alege ce automatizezi.",
+      "Atinge banda, adaugă puncte atingând de două ori și apasă play. Exportă când îți place.",
+    ],
+    "faq": [
+      ("E gratuit?", "Da, fără cont și fără filigran pe sunet."),
+      ("Merge pe telefon?", "Da, cu telefonul pe orizontală. Pe calculator merge în orice fereastră."),
+      ("Pot automatiza viteza?", "Da. Melodia chiar accelerează și încetinește după linia ta, live și în fișierul exportat."),
+      ("Melodia mea e încărcată undeva?", "Nu. Totul e desenat, redat și exportat pe dispozitivul tău."),
+    ],
+    "related": ["audio-editor", "mix-songs", "slow-reverb"],
 })

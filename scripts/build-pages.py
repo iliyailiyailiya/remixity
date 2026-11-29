@@ -13,6 +13,8 @@ SITE = "https://remixity.app"
 TODAY = datetime.date.today().isoformat()
 APP_IMG = (780, 1688)   # app screenshots (390×844 @2x)
 STORY_IMG = (540, 960)  # story samples
+WIDE_IMG = (1688, 780)  # the timeline, phone on its side (844×390 @2x)
+is_wide = lambda name: name.startswith("app-timeline")
 
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
@@ -32,12 +34,14 @@ e = html.escape
 
 
 def img_tag(name, alt, lang, eager=False):
-    w, h = STORY_IMG if name.startswith("story-") else APP_IMG
+    w, h = STORY_IMG if name.startswith("story-") else WIDE_IMG if is_wide(name) else APP_IMG
     suf = "" if lang == "en" else f"-{lang}"
     n = name + suf
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     srcset = f'/img/{n}-sm.webp {w // 2}w, /img/{n}.webp {w}w'
-    return (f'<img src="/img/{n}.webp" srcset="{srcset}" sizes="(min-width: 820px) 320px, 78vw" '
+    sizes = "(min-width: 820px) 760px, 92vw" if is_wide(name) else "(min-width: 820px) 320px, 78vw"
+    cls = ' class="wide"' if is_wide(name) else ""
+    return (f'<img{cls} src="/img/{n}.webp" srcset="{srcset}" sizes="{sizes}" '
             f'width="{w}" height="{h}" alt="{e(alt)}" {load} decoding="async" />')
 
 
@@ -57,7 +61,8 @@ def page(lang, p):
     for i, (h2, paras, shot) in enumerate(p["sections"]):
         fig = f'<figure class="shot">{img_tag(shot[0], shot[1], lang)}<figcaption>{e(shot[1])}</figcaption></figure>' if shot else ""
         body = "".join(f"<p>{e(x)}</p>" for x in paras)
-        sections.append(f'<section class="feature{" flip" if i % 2 else ""}{"" if shot else " solo"}"><div><h2>{e(h2)}</h2>{body}</div>{fig}</section>')
+        wide = " solo wide" if shot and is_wide(shot[0]) else ""
+        sections.append(f'<section class="feature{" flip" if i % 2 else ""}{"" if shot else " solo"}{wide}"><div><h2>{e(h2)}</h2>{body}</div>{fig}</section>')
     steps = "".join(f"<li>{e(s)}</li>" for s in p["steps"])
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in p["faq"])
     related = "".join(
@@ -129,6 +134,7 @@ def page(lang, p):
       .note {{ color: var(--dim); font-size: .92rem; margin: 12px 0 0; }}
       img {{ display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }}
       .hero img, .shot img {{ max-width: 320px; margin: 0 auto; }}
+      .hero img.wide, .shot img.wide {{ max-width: 760px; border-radius: 18px; }}
       .story .hero img, .story .shot img {{ max-width: 300px; border-radius: 22px; }}
       figure {{ margin: 0; }}
       figcaption {{ color: var(--dim); font-size: .86rem; text-align: center; margin-top: 10px; }}
@@ -150,9 +156,11 @@ def page(lang, p):
       @media (max-width: 560px) {{ header .cta.small {{ display: none; }} }} /* the big button is right below */
       @media (min-width: 820px) {{
         .hero {{ grid-template-columns: 1.15fr .85fr; padding-top: 56px; }}
+        .hero.wide {{ grid-template-columns: 1fr; }}
         .feature {{ grid-template-columns: 1fr 1fr; gap: 56px; }}
         .feature.flip > div {{ order: 2; }}
         .feature.solo {{ grid-template-columns: 1fr; max-width: 46em; }}
+        .feature.wide {{ max-width: none; }}
       }}
     </style>
   </head>
@@ -166,7 +174,7 @@ def page(lang, p):
         </div>
       </header>
       <main>
-        <section class="hero">
+        <section class="hero{" wide" if is_wide(p["hero"][0]) else ""}">
           <div>
             <h1>{e(p["h1"])}</h1>
             <p class="lead">{e(p["lead"])}</p>

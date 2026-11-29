@@ -198,6 +198,42 @@ if (!ONLY || ONLY === 'mix') {
   await run(`localStorage.removeItem('mixPairs'); localStorage.setItem('mixOn', '0')`);
 }
 
+if (!ONLY || ONLY === 'timeline') {
+  console.log('timeline…');
+  await loadDemo(20);
+  // The phone on its side: the timeline is made for landscape.
+  await send('Emulation.setDeviceMetricsOverride', { width: 844, height: 390, deviceScaleFactor: 2, mobile: true, screenOrientation: { type: 'landscapePrimary', angle: 90 } });
+  await sleep(800);
+  await run(`
+    const R = window.__remixity;
+    const m = await import('/src/automation/model.ts');
+    const a = R.automation;
+    const len = R.player.duration;
+    const speed = m.addLane(a, 'ratio', 0.85, len);
+    speed.points = [{ t: 0, v: 1 }, { t: len * 0.3, v: 1 }, { t: len * 0.45, v: 0.8, c: 4 }, { t: len * 0.7, v: 0.8 }, { t: len * 0.85, v: 1.1, c: -3 }, { t: len, v: 1.1 }];
+    const rev = m.addLane(a, 'reverbMix', 0.2, len);
+    rev.points = [{ t: 0, v: 0.1 }, { t: len * 0.35, v: 0.15 }, { t: len * 0.5, v: 0.75, c: 5 }, { t: len * 0.75, v: 0.6 }, { t: len, v: 0.2 }];
+    const echo = m.addLane(a, 'delayMix', 0.2, len);
+    echo.points = m.shapePoints('sine', len * 0.2, len * 0.8, 0.05, 0.55, len / 12).map((p) => ({ t: p.t, v: m.denorm('delayMix', p.n), c: p.c }));
+    echo.points.unshift({ t: 0, v: 0.05 });
+    echo.points.push({ t: len, v: 0.05 });
+    const hc = m.addLane(a, 'highCut', 20000, len);
+    hc.points = [{ t: 0, v: 1500 }, { t: len * 0.12, v: 20000, c: 6 }, { t: len, v: 20000 }];
+    R.touchAutomation();
+    R.player.seek(len * 0.42);
+    R.render();
+    document.getElementById('openTimeline').click();
+  `);
+  await sleep(2500);
+  await shot('app-timeline');
+  await run(`const R = window.__remixity; R.timeline.setFocus(R.automation.lanes[1].id); R.render();`);
+  await sleep(1500);
+  await shot('app-timeline-lane');
+  await run(`document.querySelector('[data-tl-close]:not(.tl-btn)')?.click()`);
+  await phone();
+  await sleep(500);
+}
+
 if (!ONLY) {
 console.log('player…');
 await loadDemo();

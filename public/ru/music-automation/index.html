@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#120c1f" />
+    <title>Автоматизация песни онлайн: скорость, реверб, эхо и EQ во времени · THE REMIXITY</title>
+    <meta name="description" content="Автоматизируй любую песню в браузере: нарисуй, как меняются скорость, реверб, эхо и EQ, двигай части песни, привязывай к сетке битов и экспортируй MP3 или WAV. Бесплатно, ничего не загружается." />
+    <link rel="canonical" href="https://remixity.app/ru/music-automation/" />
+    <link rel="alternate" hreflang="en" href="https://remixity.app/music-automation/" />
+    <link rel="alternate" hreflang="ru" href="https://remixity.app/ru/music-automation/" />
+    <link rel="alternate" hreflang="ro" href="https://remixity.app/ro/music-automation/" />
+    <link rel="alternate" hreflang="x-default" href="https://remixity.app/music-automation/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="THE REMIXITY" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:url" content="https://remixity.app/ru/music-automation/" />
+    <meta property="og:title" content="Автоматизация песни онлайн: скорость, реверб, эхо и EQ во времени · THE REMIXITY" />
+    <meta property="og:description" content="Автоматизируй любую песню в браузере: нарисуй, как меняются скорость, реверб, эхо и EQ, двигай части песни, привязывай к сетке битов и экспортируй MP3 или WAV. Бесплатно, ничего не загружается." />
+    <meta property="og:image" content="https://remixity.app/img/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://remixity.app/img/og.jpg" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://remixity.app/ru/music-automation/", "url": "https://remixity.app/ru/music-automation/", "name": "Автоматизация песни онлайн: скорость, реверб, эхо и EQ во времени · THE REMIXITY", "description": "Автоматизируй любую песню в браузере: нарисуй, как меняются скорость, реверб, эхо и EQ, двигай части песни, привязывай к сетке битов и экспортируй MP3 или WAV. Бесплатно, ничего не загружается.", "inLanguage": "ru", "isPartOf": {"@id": "https://remixity.app/#website"}, "about": {"@id": "https://remixity.app/#app"}, "primaryImageOfPage": "https://remixity.app/img/app-timeline-ru.webp"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "THE REMIXITY", "item": "https://remixity.app/"}, {"@type": "ListItem", "position": 2, "name": "Таймлайн и автоматизация", "item": "https://remixity.app/ru/music-automation/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Это бесплатно?", "acceptedAnswer": {"@type": "Answer", "text": "Да, без аккаунта и без водяных знаков на звуке."}}, {"@type": "Question", "name": "Работает на телефоне?", "acceptedAnswer": {"@type": "Answer", "text": "Да, когда телефон повёрнут боком. На компьютере — в любом окне."}}, {"@type": "Question", "name": "Можно автоматизировать скорость?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Песня правда ускоряется и замедляется по твоей линии — вживую и в экспортированном файле."}}, {"@type": "Question", "name": "Моя песня куда-то загружается?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Всё рисуется, играет и экспортируется на твоём устройстве."}}]}]}</script>
+    <style>
+      :root { color-scheme: dark; --dim: rgba(255,255,255,.66); --line: rgba(255,255,255,.12); }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; color: #fff; -webkit-text-size-adjust: 100%;
+        font: 400 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: radial-gradient(70% 45% at 15% 0%, #4a2a8a, transparent 70%), radial-gradient(60% 40% at 95% 8%, #2a3f9a, transparent 70%),
+          radial-gradient(60% 40% at 50% 100%, #5a1e46, transparent 70%), #120c1f;
+        background-attachment: fixed;
+      }
+      a { color: #fff; text-underline-offset: 3px; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+      header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: max(16px, env(safe-area-inset-top)) 0 8px; }
+      .brand { color: #fff; text-decoration: none; font-size: .82rem; letter-spacing: .32em; font-weight: 300; white-space: nowrap; }
+      .brand b { font-weight: 800; }
+      .cta { display: inline-block; background: #fff; color: #120c1f; text-decoration: none; font-weight: 750; border-radius: 999px; padding: 12px 22px; }
+      .cta.small { padding: 9px 16px; font-size: .92rem; }
+      .hero { display: grid; gap: 28px; align-items: center; padding: 36px 0 24px; }
+      h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); line-height: 1.05; letter-spacing: -.035em; margin: 0 0 16px; }
+      .lead { font-size: 1.15rem; color: rgba(255,255,255,.85); margin: 0 0 24px; max-width: 34em; }
+      .note { color: var(--dim); font-size: .92rem; margin: 12px 0 0; }
+      img { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+      .hero img, .shot img { max-width: 320px; margin: 0 auto; }
+      .hero img.wide, .shot img.wide { max-width: 760px; border-radius: 18px; }
+      .story .hero img, .story .shot img { max-width: 300px; border-radius: 22px; }
+      figure { margin: 0; }
+      figcaption { color: var(--dim); font-size: .86rem; text-align: center; margin-top: 10px; }
+      h2 { font-size: clamp(1.4rem, 3.4vw, 1.9rem); letter-spacing: -.02em; line-height: 1.15; margin: 0 0 10px; }
+      p { margin: 0 0 12px; color: rgba(255,255,255,.84); }
+      .feature { display: grid; gap: 22px; align-items: center; padding: 34px 0; border-top: 1px solid var(--line); }
+      .card { background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 22px; padding: 22px; margin: 26px 0; }
+      ol { margin: 0; padding-left: 1.3em; } li { margin: 6px 0; }
+      details { border-top: 1px solid var(--line); padding: 12px 0; } details:first-of-type { border-top: 0; }
+      summary { cursor: pointer; font-weight: 650; } details p { margin: 8px 0 0; }
+      .related ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+      .related a { font-weight: 700; display: block; } .related span { color: var(--dim); font-size: .95rem; }
+      footer { border-top: 1px solid var(--line); margin-top: 30px; padding: 22px 0 40px; color: var(--dim); font-size: .92rem; }
+      footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 14px; }
+      footer a { color: rgba(255,255,255,.85); } footer a[aria-current] { color: #fff; font-weight: 700; }
+      .langs { display: flex; gap: 4px; } .langs a { font-size: .8rem; font-weight: 650; text-decoration: none; padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line); color: rgba(255,255,255,.8); }
+      .langs a[aria-current] { background: #fff; color: #120c1f; border-color: #fff; }
+      .top { display: flex; align-items: center; gap: 10px; }
+      @media (max-width: 560px) { header .cta.small { display: none; } } /* the big button is right below */
+      @media (min-width: 820px) {
+        .hero { grid-template-columns: 1.15fr .85fr; padding-top: 56px; }
+        .hero.wide { grid-template-columns: 1fr; }
+        .feature { grid-template-columns: 1fr 1fr; gap: 56px; }
+        .feature.flip > div { order: 2; }
+        .feature.solo { grid-template-columns: 1fr; max-width: 46em; }
+        .feature.wide { max-width: none; }
+      }
+    </style>
+  </head>
+  <body class="">
+    <div class="wrap">
+      <header>
+        <a class="brand" href="/?lang=ru">THE <b>REMIXITY</b></a>
+        <div class="top">
+          <nav class="langs" aria-label="Язык"><a href="/music-automation/" hreflang="en" lang="en">EN</a><a href="/ru/music-automation/" hreflang="ru" lang="ru" aria-current="true">RU</a><a href="/ro/music-automation/" hreflang="ro" lang="ro">RO</a></nav>
+          <a class="cta small" href="/?lang=ru">Открыть приложение</a>
+        </div>
+      </header>
+      <main>
+        <section class="hero wide">
+          <div>
+            <h1>Автоматизация песни на таймлайне</h1>
+            <p class="lead">Пусть песня замедляется к припеву, реверб растёт в бридже, а фильтр открывается на дропе. Таймлайн показывает песню по частям и до пяти дорожек автоматизации, как в DAW, и что ты нарисуешь, то и услышишь и экспортируешь.</p>
+            <a class="cta" href="/?lang=ru">Открыть THE REMIXITY бесплатно</a>
+            <p class="note">Работает в браузере на iPhone, Android и компьютерах. Ничего не нужно устанавливать, ничего не загружается.</p>
+          </div>
+          <figure><img class="wide" src="/img/app-timeline-ru.webp" srcset="/img/app-timeline-ru-sm.webp 844w, /img/app-timeline-ru.webp 1688w" sizes="(min-width: 820px) 760px, 92vw" width="1688" height="780" alt="Таймлайн: песня сверху, под ней дорожки скорости, реверба, эха и среза высоких" fetchpriority="high" decoding="async" /><figcaption>Таймлайн: песня сверху, под ней дорожки скорости, реверба, эха и среза высоких</figcaption></figure>
+        </section>
+        <section class="feature solo"><div><h2>До пяти дорожек</h2><p>Добавь дорожку для всего, что можно крутить: скорость, количество, размер и тон реверба, количество, время и повторы эха, бас, четыре полосы EQ, срез низких и высоких. Каждая дорожка — своя линия поверх песни.</p><p>Автоматизация скорости работает вживую: песня правда ускоряется и замедляется во время игры, с «Сохранить тон» или без.</p></div></section><section class="feature flip solo wide"><div><h2>Рисуй по точкам или фигурой</h2><p>Нажми на дорожку, чтобы открыть её крупно поверх волны песни. Двойное нажатие добавляет точку, перетаскивание двигает её, ещё одно двойное нажатие удаляет. Потяни за ручку отрезка, чтобы изогнуть его.</p><p>Или нарисуй фигуру на участке песни: линия, синус, треугольник, пила или меандр — для качаний и ритмичных эффектов одним движением.</p></div><figure class="shot"><img class="wide" src="/img/app-timeline-lane-ru.webp" srcset="/img/app-timeline-lane-ru-sm.webp 844w, /img/app-timeline-lane-ru.webp 1688w" sizes="(min-width: 820px) 760px, 92vw" width="1688" height="780" alt="Одна дорожка крупно, с точками и кривыми поверх волны" loading="lazy" decoding="async" /><figcaption>Одна дорожка крупно, с точками и кривыми поверх волны</figcaption></figure></section><section class="feature solo"><div><h2>Точно в бит</h2><p>Темп и бит находятся сами, так что точки и разрезы прилипают к тактам, половинам, четвертям, восьмым, шестнадцатым или триолям. Если первая доля не там, поставь её кнопкой «Здесь первая доля».</p><p>Масштабируй и листай пальцами или мышью, а «Следовать» выключи, чтобы вид не уезжал, пока рисуешь.</p></div></section><section class="feature flip solo"><div><h2>Двигай целые части</h2><p>Разрежь песню в месте курсора и перетащи часть на новое место: припев в начало, вступление дважды — как хочешь. Дорожки едут вместе с ней.</p></div></section><section class="feature solo"><div><h2>Сохраняется, отменяется, экспортируется</h2><p>Любое изменение можно отменить. Таймлайн сохраняется для каждой песни библиотеки и возвращается, когда включаешь её снова. Экспортируй результат в MP3 или WAV или используй в сведении двух песен.</p></div></section>
+        <section class="card">
+          <h2>Как это сделать</h2>
+          <ol><li>Включи песню в THE REMIXITY и нажми кнопку таймлайна рядом с повтором (на телефоне поверни его боком).</li><li>Нажми «＋ Автоматизация» и выбери, что автоматизировать.</li><li>Нажми на дорожку, добавь точки двойным нажатием и включи воспроизведение. Экспортируй, когда понравится.</li></ol>
+          <p class="note" style="margin-top:16px"><a class="cta small" href="/?lang=ru">Попробовать</a></p>
+        </section>
+        <section class="card">
+          <h2>Вопросы</h2>
+          <details><summary>Это бесплатно?</summary><p>Да, без аккаунта и без водяных знаков на звуке.</p></details><details><summary>Работает на телефоне?</summary><p>Да, когда телефон повёрнут боком. На компьютере — в любом окне.</p></details><details><summary>Можно автоматизировать скорость?</summary><p>Да. Песня правда ускоряется и замедляется по твоей линии — вживую и в экспортированном файле.</p></details><details><summary>Моя песня куда-то загружается?</summary><p>Нет. Всё рисуется, играет и экспортируется на твоём устройстве.</p></details>
+        </section>
+        <section class="card related">
+          <h2>Что ещё умеет THE REMIXITY</h2>
+          <ul><li><a href="/ru/audio-editor/">Онлайн-редактор музыки прямо в браузере</a><span>Редактируй песни онлайн: меняй скорость с тоном или без, добавляй реверб и эхо, настраивай 5-полосный эквалайзер, обрезай лишнее и сохраняй в MP3 или WAV..</span></li><li><a href="/ru/mix-songs/">Своди песни как диджей, бесплатно и в браузере</a><span>Сводите песни онлайн бесплатно: DJ-переходы между песнями очереди с совпадением темпа и бита, стили кроссфейда, EQ и фильтры, тональности песен и экспорт двух песен одним MP3.</span></li><li><a href="/ru/slow-reverb/">Генератор slowed and reverb онлайн, бесплатно</a><span>Бесплатный генератор slowed and reverb: замедли любую песню, добавь реверб, сделай daycore, sped up или nightcore и скачай MP3 320 или WAV.</span></li></ul>
+        </section>
+      </main>
+      <footer>
+        <nav aria-label="Возможности"><a href="/?lang=ru">THE REMIXITY</a><a href="/ru/slow-reverb/">Slowed + reverb</a><a href="/ru/audio-editor/">Аудиоредактор</a><a href="/ru/music-library/">Медиатека и тексты</a><a href="/ru/instagram-story-maker/">Сторис для Instagram</a><a href="/ru/music-card-maker/">Музыкальные карточки</a><a href="/ru/mix-songs/">Сведение песен</a><a href="/ru/music-automation/" aria-current="page">Таймлайн и автоматизация</a></nav>
+        <p><a href="/privacy?lang=ru">Конфиденциальность</a> · <a href="/terms?lang=ru">Условия</a> · Сделал <a href="https://instagram.com/iliyabarcari" target="_blank" rel="noopener">@iliyabarcari</a></p>
+      </footer>
+    </div>
+  </body>
+</html>

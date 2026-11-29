@@ -51,6 +51,7 @@
       .note { color: var(--dim); font-size: .92rem; margin: 12px 0 0; }
       img { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
       .hero img, .shot img { max-width: 320px; margin: 0 auto; }
+      .hero img.wide, .shot img.wide { max-width: 760px; border-radius: 18px; }
       .story .hero img, .story .shot img { max-width: 300px; border-radius: 22px; }
       figure { margin: 0; }
       figcaption { color: var(--dim); font-size: .86rem; text-align: center; margin-top: 10px; }
@@ -72,9 +73,11 @@
       @media (max-width: 560px) { header .cta.small { display: none; } } /* the big button is right below */
       @media (min-width: 820px) {
         .hero { grid-template-columns: 1.15fr .85fr; padding-top: 56px; }
+        .hero.wide { grid-template-columns: 1fr; }
         .feature { grid-template-columns: 1fr 1fr; gap: 56px; }
         .feature.flip > div { order: 2; }
         .feature.solo { grid-template-columns: 1fr; max-width: 46em; }
+        .feature.wide { max-width: none; }
       }
     </style>
   </head>
@@ -109,11 +112,11 @@
         </section>
         <section class="card related">
           <h2>More you can do with THE REMIXITY</h2>
-          <ul><li><a href="/slow-reverb/">Slowed and reverb generator, free and online</a><span>Free slowed and reverb generator: slow down any song, add reverb, make daycore, sped up or nightcore edits, then download MP3 320 or WAV.</span></li><li><a href="/music-library/">A music player with synced lyrics for your own files</a><span>Keep your own music in a library on your device: artists, playlists and a real player, with synced lyrics that follow the song.</span></li><li><a href="/audio-editor/">An online music editor that runs in your browser</a><span>Edit songs online: change the speed with or without the pitch, add reverb and echo, shape the sound with a 5-band EQ, trim and cut parts, then export MP3 or WAV..</span></li></ul>
+          <ul><li><a href="/music-automation/">Automate your song on a timeline</a><span>Automate any song in your browser: draw how the speed, reverb, echo and EQ change over time, move whole sections, snap to the beat grid, then export MP3 or WAV.</span></li><li><a href="/slow-reverb/">Slowed and reverb generator, free and online</a><span>Free slowed and reverb generator: slow down any song, add reverb, make daycore, sped up or nightcore edits, then download MP3 320 or WAV.</span></li><li><a href="/music-library/">A music player with synced lyrics for your own files</a><span>Keep your own music in a library on your device: artists, playlists and a real player, with synced lyrics that follow the song.</span></li></ul>
         </section>
       </main>
       <footer>
-        <nav aria-label="Features"><a href="/">THE REMIXITY</a><a href="/slow-reverb/">Slowed + reverb</a><a href="/audio-editor/">Audio editor</a><a href="/music-library/">Music library &amp; lyrics</a><a href="/instagram-story-maker/">Instagram Story maker</a><a href="/music-card-maker/">Music card maker</a><a href="/mix-songs/" aria-current="page">Mix songs</a></nav>
+        <nav aria-label="Features"><a href="/">THE REMIXITY</a><a href="/slow-reverb/">Slowed + reverb</a><a href="/audio-editor/">Audio editor</a><a href="/music-library/">Music library &amp; lyrics</a><a href="/instagram-story-maker/">Instagram Story maker</a><a href="/music-card-maker/">Music card maker</a><a href="/mix-songs/" aria-current="page">Mix songs</a><a href="/music-automation/">Timeline &amp; automation</a></nav>
         <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · Made by <a href="https://instagram.com/iliyabarcari" target="_blank" rel="noopener">@iliyabarcari</a></p>
       </footer>
     </div>

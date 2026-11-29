@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#120c1f" />
+    <title>Song Automation Online: Draw Speed, Reverb, Echo &amp; EQ Changes · THE REMIXITY</title>
+    <meta name="description" content="Automate any song in your browser: draw how the speed, reverb, echo and EQ change over time, move whole sections, snap to the beat grid, then export MP3 or WAV. Free, nothing uploaded." />
+    <link rel="canonical" href="https://remixity.app/music-automation/" />
+    <link rel="alternate" hreflang="en" href="https://remixity.app/music-automation/" />
+    <link rel="alternate" hreflang="ru" href="https://remixity.app/ru/music-automation/" />
+    <link rel="alternate" hreflang="ro" href="https://remixity.app/ro/music-automation/" />
+    <link rel="alternate" hreflang="x-default" href="https://remixity.app/music-automation/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="THE REMIXITY" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://remixity.app/music-automation/" />
+    <meta property="og:title" content="Song Automation Online: Draw Speed, Reverb, Echo &amp; EQ Changes · THE REMIXITY" />
+    <meta property="og:description" content="Automate any song in your browser: draw how the speed, reverb, echo and EQ change over time, move whole sections, snap to the beat grid, then export MP3 or WAV. Free, nothing uploaded." />
+    <meta property="og:image" content="https://remixity.app/img/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://remixity.app/img/og.jpg" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://remixity.app/music-automation/", "url": "https://remixity.app/music-automation/", "name": "Song Automation Online: Draw Speed, Reverb, Echo & EQ Changes · THE REMIXITY", "description": "Automate any song in your browser: draw how the speed, reverb, echo and EQ change over time, move whole sections, snap to the beat grid, then export MP3 or WAV. Free, nothing uploaded.", "inLanguage": "en", "isPartOf": {"@id": "https://remixity.app/#website"}, "about": {"@id": "https://remixity.app/#app"}, "primaryImageOfPage": "https://remixity.app/img/app-timeline.webp"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "THE REMIXITY", "item": "https://remixity.app/"}, {"@type": "ListItem", "position": 2, "name": "Timeline & automation", "item": "https://remixity.app/music-automation/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with no account and no watermark on the audio."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with the phone on its side. On a computer it works in any window."}}, {"@type": "Question", "name": "Can I automate the speed?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The song really speeds up and slows down along your line, live and in the exported file."}}, {"@type": "Question", "name": "Is my song uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything is drawn, played and exported on your device."}}]}]}</script>
+    <style>
+      :root { color-scheme: dark; --dim: rgba(255,255,255,.66); --line: rgba(255,255,255,.12); }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; color: #fff; -webkit-text-size-adjust: 100%;
+        font: 400 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: radial-gradient(70% 45% at 15% 0%, #4a2a8a, transparent 70%), radial-gradient(60% 40% at 95% 8%, #2a3f9a, transparent 70%),
+          radial-gradient(60% 40% at 50% 100%, #5a1e46, transparent 70%), #120c1f;
+        background-attachment: fixed;
+      }
+      a { color: #fff; text-underline-offset: 3px; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+      header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: max(16px, env(safe-area-inset-top)) 0 8px; }
+      .brand { color: #fff; text-decoration: none; font-size: .82rem; letter-spacing: .32em; font-weight: 300; white-space: nowrap; }
+      .brand b { font-weight: 800; }
+      .cta { display: inline-block; background: #fff; color: #120c1f; text-decoration: none; font-weight: 750; border-radius: 999px; padding: 12px 22px; }
+      .cta.small { padding: 9px 16px; font-size: .92rem; }
+      .hero { display: grid; gap: 28px; align-items: center; padding: 36px 0 24px; }
+      h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); line-height: 1.05; letter-spacing: -.035em; margin: 0 0 16px; }
+      .lead { font-size: 1.15rem; color: rgba(255,255,255,.85); margin: 0 0 24px; max-width: 34em; }
+      .note { color: var(--dim); font-size: .92rem; margin: 12px 0 0; }
+      img { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+      .hero img, .shot img { max-width: 320px; margin: 0 auto; }
+      .hero img.wide, .shot img.wide { max-width: 760px; border-radius: 18px; }
+      .story .hero img, .story .shot img { max-width: 300px; border-radius: 22px; }
+      figure { margin: 0; }
+      figcaption { color: var(--dim); font-size: .86rem; text-align: center; margin-top: 10px; }
+      h2 { font-size: clamp(1.4rem, 3.4vw, 1.9rem); letter-spacing: -.02em; line-height: 1.15; margin: 0 0 10px; }
+      p { margin: 0 0 12px; color: rgba(255,255,255,.84); }
+      .feature { display: grid; gap: 22px; align-items: center; padding: 34px 0; border-top: 1px solid var(--line); }
+      .card { background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 22px; padding: 22px; margin: 26px 0; }
+      ol { margin: 0; padding-left: 1.3em; } li { margin: 6px 0; }
+      details { border-top: 1px solid var(--line); padding: 12px 0; } details:first-of-type { border-top: 0; }
+      summary { cursor: pointer; font-weight: 650; } details p { margin: 8px 0 0; }
+      .related ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+      .related a { font-weight: 700; display: block; } .related span { color: var(--dim); font-size: .95rem; }
+      footer { border-top: 1px solid var(--line); margin-top: 30px; padding: 22px 0 40px; color: var(--dim); font-size: .92rem; }
+      footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 14px; }
+      footer a { color: rgba(255,255,255,.85); } footer a[aria-current] { color: #fff; font-weight: 700; }
+      .langs { display: flex; gap: 4px; } .langs a { font-size: .8rem; font-weight: 650; text-decoration: none; padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line); color: rgba(255,255,255,.8); }
+      .langs a[aria-current] { background: #fff; color: #120c1f; border-color: #fff; }
+      .top { display: flex; align-items: center; gap: 10px; }
+      @media (max-width: 560px) { header .cta.small { display: none; } } /* the big button is right below */
+      @media (min-width: 820px) {
+        .hero { grid-template-columns: 1.15fr .85fr; padding-top: 56px; }
+        .hero.wide { grid-template-columns: 1fr; }
+        .feature { grid-template-columns: 1fr 1fr; gap: 56px; }
+        .feature.flip > div { order: 2; }
+        .feature.solo { grid-template-columns: 1fr; max-width: 46em; }
+        .feature.wide { max-width: none; }
+      }
+    </style>
+  </head>
+  <body class="">
+    <div class="wrap">
+      <header>
+        <a class="brand" href="/">THE <b>REMIXITY</b></a>
+        <div class="top">
+          <nav class="langs" aria-label="Language"><a href="/music-automation/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/ru/music-automation/" hreflang="ru" lang="ru">RU</a><a href="/ro/music-automation/" hreflang="ro" lang="ro">RO</a></nav>
+          <a class="cta small" href="/">Open the app</a>
+        </div>
+      </header>
+      <main>
+        <section class="hero wide">
+          <div>
+            <h1>Automate your song on a timeline</h1>
+            <p class="lead">Make the song slow down into the chorus, let the reverb swell in the bridge, open the filter on the drop. The timeline shows your song in sections with up to five automation lanes, like a DAW, and what you draw is what you hear and export.</p>
+            <a class="cta" href="/">Open THE REMIXITY, free</a>
+            <p class="note">Works in your browser on iPhone, Android and computers. Nothing to install, nothing uploaded.</p>
+          </div>
+          <figure><img class="wide" src="/img/app-timeline.webp" srcset="/img/app-timeline-sm.webp 844w, /img/app-timeline.webp 1688w" sizes="(min-width: 820px) 760px, 92vw" width="1688" height="780" alt="The timeline: the song on top, with lanes for speed, reverb, echo and a high cut drawn below" fetchpriority="high" decoding="async" /><figcaption>The timeline: the song on top, with lanes for speed, reverb, echo and a high cut drawn below</figcaption></figure>
+        </section>
+        <section class="feature solo"><div><h2>Up to five lanes</h2><p>Add a lane for anything you can turn: the speed, the reverb&#x27;s amount, size and tone, the echo&#x27;s amount, time and feedback, the bass, the four EQ bands, and the low and high cut. Each lane is its own line over the song.</p><p>Speed automation plays live: the song really speeds up and slows down as it plays, with or without Keep pitch.</p></div></section><section class="feature flip solo wide"><div><h2>Draw it point by point, or with a shape</h2><p>Tap a lane to open it big, over the song&#x27;s waveform. Double-tap to add a point, drag it to move it, double-tap it again to delete it. Pull a segment&#x27;s handle to bend it into a curve.</p><p>Or draw a shape across a stretch of the song: a line, a sine, a triangle, a saw or a square, for wobbles and rhythmic effects in one move.</p></div><figure class="shot"><img class="wide" src="/img/app-timeline-lane.webp" srcset="/img/app-timeline-lane-sm.webp 844w, /img/app-timeline-lane.webp 1688w" sizes="(min-width: 820px) 760px, 92vw" width="1688" height="780" alt="One lane open big, with its points and curves over the waveform" loading="lazy" decoding="async" /><figcaption>One lane open big, with its points and curves over the waveform</figcaption></figure></section><section class="feature solo"><div><h2>On the beat</h2><p>The tempo and the beat are found for you, so points and cuts snap to bars, halves, quarters, eighths, sixteenths or triplets. If the first beat is off, set it with Beat 1 here.</p><p>Zoom and scroll with your fingers or the mouse, and turn Follow off so the view stays put while you draw.</p></div></section><section class="feature flip solo"><div><h2>Move whole sections</h2><p>Split the song at the playhead and drag a section to a new place: the chorus first, the intro twice, whatever you like. The lanes move with it.</p></div></section><section class="feature solo"><div><h2>Saved, undoable, exported</h2><p>Every change can be undone. The timeline is saved for each song in your library and comes back when you play it again. Export the result as MP3 or WAV, or use it in a mix of two songs.</p></div></section>
+        <section class="card">
+          <h2>How to do it</h2>
+          <ol><li>Play a song in THE REMIXITY and tap the timeline button next to Repeat (on a phone, turn it sideways).</li><li>Tap ＋ Automation and pick what to automate.</li><li>Tap the lane, double-tap to add points, and press play to hear it. Export when you&#x27;re happy.</li></ol>
+          <p class="note" style="margin-top:16px"><a class="cta small" href="/">Try it now</a></p>
+        </section>
+        <section class="card">
+          <h2>Questions</h2>
+          <details><summary>Is it free?</summary><p>Yes, with no account and no watermark on the audio.</p></details><details><summary>Does it work on a phone?</summary><p>Yes, with the phone on its side. On a computer it works in any window.</p></details><details><summary>Can I automate the speed?</summary><p>Yes. The song really speeds up and slows down along your line, live and in the exported file.</p></details><details><summary>Is my song uploaded?</summary><p>No. Everything is drawn, played and exported on your device.</p></details>
+        </section>
+        <section class="card related">
+          <h2>More you can do with THE REMIXITY</h2>
+          <ul><li><a href="/audio-editor/">An online music editor that runs in your browser</a><span>Edit songs online: change the speed with or without the pitch, add reverb and echo, shape the sound with a 5-band EQ, trim and cut parts, then export MP3 or WAV..</span></li><li><a href="/mix-songs/">Mix songs like a DJ, free and in your browser</a><span>Mix songs online for free: beat-matched DJ transitions between the songs in your queue, crossfade styles, EQ and filter sweeps, song keys, and export two songs as one MP3.</span></li><li><a href="/slow-reverb/">Slowed and reverb generator, free and online</a><span>Free slowed and reverb generator: slow down any song, add reverb, make daycore, sped up or nightcore edits, then download MP3 320 or WAV.</span></li></ul>
+        </section>
+      </main>
+      <footer>
+        <nav aria-label="Features"><a href="/">THE REMIXITY</a><a href="/slow-reverb/">Slowed + reverb</a><a href="/audio-editor/">Audio editor</a><a href="/music-library/">Music library &amp; lyrics</a><a href="/instagram-story-maker/">Instagram Story maker</a><a href="/music-card-maker/">Music card maker</a><a href="/mix-songs/">Mix songs</a><a href="/music-automation/" aria-current="page">Timeline &amp; automation</a></nav>
+        <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · Made by <a href="https://instagram.com/iliyabarcari" target="_blank" rel="noopener">@iliyabarcari</a></p>
+      </footer>
+    </div>
+  </body>
+</html>

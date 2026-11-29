@@ -51,6 +51,7 @@
       .note { color: var(--dim); font-size: .92rem; margin: 12px 0 0; }
       img { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
       .hero img, .shot img { max-width: 320px; margin: 0 auto; }
+      .hero img.wide, .shot img.wide { max-width: 760px; border-radius: 18px; }
       .story .hero img, .story .shot img { max-width: 300px; border-radius: 22px; }
       figure { margin: 0; }
       figcaption { color: var(--dim); font-size: .86rem; text-align: center; margin-top: 10px; }
@@ -72,9 +73,11 @@
       @media (max-width: 560px) { header .cta.small { display: none; } } /* the big button is right below */
       @media (min-width: 820px) {
         .hero { grid-template-columns: 1.15fr .85fr; padding-top: 56px; }
+        .hero.wide { grid-template-columns: 1fr; }
         .feature { grid-template-columns: 1fr 1fr; gap: 56px; }
         .feature.flip > div { order: 2; }
         .feature.solo { grid-template-columns: 1fr; max-width: 46em; }
+        .feature.wide { max-width: none; }
       }
     </style>
   </head>
@@ -109,11 +112,11 @@
         </section>
         <section class="card related">
           <h2>Что ещё умеет THE REMIXITY</h2>
-          <ul><li><a href="/ru/slow-reverb/">Генератор slowed and reverb онлайн, бесплатно</a><span>Бесплатный генератор slowed and reverb: замедли любую песню, добавь реверб, сделай daycore, sped up или nightcore и скачай MP3 320 или WAV.</span></li><li><a href="/ru/music-library/">Плеер с синхронным текстом для твоих файлов</a><span>Держи свою музыку в медиатеке на устройстве: исполнители, плейлисты и настоящий плеер с текстом, который идёт вместе с песней.</span></li><li><a href="/ru/music-card-maker/">Музыкальные карточки для любимых песен</a><span>Сделай музыкальную карточку для любой песни: обложка, название, исполнитель и скорость ремикса в красивом дизайне.</span></li></ul>
+          <ul><li><a href="/ru/music-automation/">Автоматизация песни на таймлайне</a><span>Автоматизируй любую песню в браузере: нарисуй, как меняются скорость, реверб, эхо и EQ, двигай части песни, привязывай к сетке битов и экспортируй MP3 или WAV.</span></li><li><a href="/ru/mix-songs/">Своди песни как диджей, бесплатно и в браузере</a><span>Сводите песни онлайн бесплатно: DJ-переходы между песнями очереди с совпадением темпа и бита, стили кроссфейда, EQ и фильтры, тональности песен и экспорт двух песен одним MP3.</span></li><li><a href="/ru/slow-reverb/">Генератор slowed and reverb онлайн, бесплатно</a><span>Бесплатный генератор slowed and reverb: замедли любую песню, добавь реверб, сделай daycore, sped up или nightcore и скачай MP3 320 или WAV.</span></li></ul>
         </section>
       </main>
       <footer>
-        <nav aria-label="Возможности"><a href="/?lang=ru">THE REMIXITY</a><a href="/ru/slow-reverb/">Slowed + reverb</a><a href="/ru/audio-editor/" aria-current="page">Аудиоредактор</a><a href="/ru/music-library/">Медиатека и тексты</a><a href="/ru/instagram-story-maker/">Сторис для Instagram</a><a href="/ru/music-card-maker/">Музыкальные карточки</a><a href="/ru/mix-songs/">Сведение песен</a></nav>
+        <nav aria-label="Возможности"><a href="/?lang=ru">THE REMIXITY</a><a href="/ru/slow-reverb/">Slowed + reverb</a><a href="/ru/audio-editor/" aria-current="page">Аудиоредактор</a><a href="/ru/music-library/">Медиатека и тексты</a><a href="/ru/instagram-story-maker/">Сторис для Instagram</a><a href="/ru/music-card-maker/">Музыкальные карточки</a><a href="/ru/mix-songs/">Сведение песен</a><a href="/ru/music-automation/">Таймлайн и автоматизация</a></nav>
         <p><a href="/privacy?lang=ru">Конфиденциальность</a> · <a href="/terms?lang=ru">Условия</a> · Сделал <a href="https://instagram.com/iliyabarcari" target="_blank" rel="noopener">@iliyabarcari</a></p>
       </footer>
     </div>
