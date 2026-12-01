@@ -37,6 +37,13 @@ import { musicEdges, planTransition, type Grid, type Plan, type Transition } fro
 import { initMix, transitionFor, type Incoming } from './mix/ui';
 import { knownInfo, songInfo } from './mix/info';
 
+// Android: an "audio/*" accept makes Chrome offer a voice recorder and the
+// photo picker instead of the file manager. With no accept it opens Files;
+// anything that isn't audio still fails to decode with the usual message.
+if (/Android/i.test(navigator.userAgent)) {
+  for (const id of ['file', 'mixFile1', 'mixFile2', 'libFiles']) document.getElementById(id)?.removeAttribute('accept');
+}
+
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
 // ---------- state ----------
