@@ -200,7 +200,7 @@ def page(lang, p):
       </main>
       <footer>
         <nav aria-label="{e(ui["features"])}"><a href="{app}">THE REMIXITY</a>{allnav}</nav>
-        <p><a href="/privacy{legal}">{e(ui["privacy"])}</a> · <a href="/terms{legal}">{e(ui["terms"])}</a> · {e(ui["made"])} <a href="https://instagram.com/iliyabarcari" target="_blank" rel="noopener">@iliyabarcari</a></p>
+        <p><a href="/privacy{legal}">{e(ui["privacy"])}</a> · <a href="/terms{legal}">{e(ui["terms"])}</a></p>
       </footer>
     </div>
   </body>
