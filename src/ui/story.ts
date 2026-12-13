@@ -850,7 +850,7 @@ export async function storyVideo(
   if (plan) {
     try {
       const blob = await enc.encodeStory(plan, canvas, new StoryPainter(canvas.getContext('2d')!, info), clip, onProgress, signal);
-      videoNote = `HQ ${plan.video.codec}`;
+      videoNote = `HQ ${plan.video.codec} + ${plan.audio.codec}`;
       return blob;
     } catch (err) {
       if ((err as DOMException).name === 'AbortError') throw err;

@@ -16,6 +16,10 @@ const AVC_CODECS = ['avc1.640028', 'avc1.4d0028', 'avc1.42002a']; // High 4.0, M
 interface Plan {
   video: VideoEncoderConfig;
   audio: AudioEncoderConfig;
+  /** What goes in the MP4: H.264 + AAC where the browser has them (plays everywhere);
+   * Firefox can't encode AAC, so it gets Opus (and VP9 if it has no H.264 either). */
+  muxVideo: 'avc' | 'vp9';
+  muxAudio: 'aac' | 'opus';
 }
 
 /** Why the last plan couldn't be made (for the diagnostics note). */
@@ -47,7 +51,19 @@ export async function encodePlan(w: number, h: number, sampleRate: number): Prom
     }
     if (audio) break;
   }
-  if (!audio) return (planProblem = 'AAC not supported'), null;
+  let muxAudio: Plan['muxAudio'] = 'aac';
+  if (!audio) {
+    // Firefox: no AAC encoder. Opus in MP4 still plays in browsers, phones and Instagram.
+    for (const bitrate of [AUDIO_BITRATE, 128_000, undefined]) {
+      const cfg: AudioEncoderConfig = { codec: 'opus', sampleRate: 48000, numberOfChannels: 2, ...(bitrate ? { bitrate } : {}) };
+      if (await supported(AudioEncoder.isConfigSupported(cfg))) {
+        audio = cfg;
+        muxAudio = 'opus';
+        break;
+      }
+    }
+  }
+  if (!audio) return (planProblem = 'no AAC or Opus encoder'), null;
   for (const codec of AVC_CODECS) {
     const base: VideoEncoderConfig = { codec, width: w, height: h, bitrate: VIDEO_BITRATE, framerate: FPS };
     for (const video of [
@@ -55,10 +71,15 @@ export async function encodePlan(w: number, h: number, sampleRate: number): Prom
       { ...base, avc: { format: 'avc' } } as VideoEncoderConfig,
       base,
     ]) {
-      if (await supported(VideoEncoder.isConfigSupported(video))) return { video, audio };
+      if (await supported(VideoEncoder.isConfigSupported(video))) return { video, audio, muxVideo: 'avc', muxAudio };
     }
   }
-  planProblem = 'H.264 1080x1920 not supported';
+  // No H.264 encoder (Firefox on some systems): VP9 in the MP4.
+  for (const codec of ['vp09.00.40.08', 'vp09.00.41.08']) {
+    const video: VideoEncoderConfig = { codec, width: w, height: h, bitrate: VIDEO_BITRATE, framerate: FPS };
+    if (await supported(VideoEncoder.isConfigSupported(video))) return { video, audio, muxVideo: 'vp9', muxAudio };
+  }
+  planProblem = 'no H.264 or VP9 encoder for 1080x1920';
   return null;
 }
 
@@ -96,8 +117,8 @@ export async function encodeStory(
   const target = new ArrayBufferTarget();
   const muxer = new Muxer({
     target,
-    video: { codec: 'avc', width: plan.video.width, height: plan.video.height, frameRate: FPS },
-    audio: { codec: 'aac', numberOfChannels: 2, sampleRate: plan.audio.sampleRate },
+    video: { codec: plan.muxVideo, width: plan.video.width, height: plan.video.height, frameRate: FPS },
+    audio: { codec: plan.muxAudio, numberOfChannels: 2, sampleRate: plan.audio.sampleRate },
     fastStart: 'in-memory', // index at the front: plays and uploads everywhere
     firstTimestampBehavior: 'offset',
   });
@@ -106,10 +127,10 @@ export async function encodeStory(
   const fail = (e: unknown) => (failure ??= e);
   const venc = new VideoEncoder({ output: (chunk, meta) => muxer.addVideoChunk(chunk, meta), error: fail });
   venc.configure(plan.video);
-  const description = aacConfig(plan.audio.sampleRate, 2);
+  const description = plan.muxAudio === 'aac' ? aacConfig(plan.audio.sampleRate, 2) : null;
   const aenc = new AudioEncoder({
     output: (chunk, meta) =>
-      muxer.addAudioChunk(chunk, meta?.decoderConfig ? { decoderConfig: { ...meta.decoderConfig, description } } : meta),
+      muxer.addAudioChunk(chunk, description && meta?.decoderConfig ? { decoderConfig: { ...meta.decoderConfig, description } } : meta),
     error: fail,
   });
   aenc.configure(plan.audio);
