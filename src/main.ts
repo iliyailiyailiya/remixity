@@ -286,15 +286,32 @@ async function load(file: File, known?: Track, ready?: Promise<Prepared>) {
       fullReady = whole.then(
         (full) => {
           if (token !== loadToken) return;
-          player!.extend(full);
-          original = buffer = full;
-          edit = initialEdit(full.duration);
+          // Cuts, trims, markers or lanes made while the rest was decoding (a
+          // few seconds, longer in Firefox) carry over to the whole song: the
+          // song's start is the same, and a section that reached the end of
+          // the quick part now runs to the real end.
+          const quickEnd = original ? original.duration : 0;
+          const s0 = edit.segments[0];
+          const touched =
+            automation.lanes.length > 0 || edit.markers.length > 0 || edit.segments.length !== 1 ||
+            s0.start > 1e-6 || s0.end < quickEnd - 1e-3;
+          const segments = touched ? edit.segments.map((g) => (g.end >= quickEnd - 1e-3 ? { ...g, end: full.duration } : g)) : null;
+          const next = segments ? assemble(full, segments) : full;
+          player!.extend(next);
+          original = full;
+          buffer = next;
           history = [];
-          automation = emptyAutomation();
-          fillLaneMenu(); // the "+ Automation" list follows the lanes
           sel = null;
-          wave.setBuffer(full);
-          void restoreTimeline(token);
+          wave.setBuffer(next);
+          if (segments) {
+            edit = { segments, markers: edit.markers };
+            saveTimelineSoon();
+          } else {
+            edit = initialEdit(full.duration);
+            automation = emptyAutomation();
+            fillLaneMenu(); // the "+ Automation" list follows the lanes
+            void restoreTimeline(token);
+          }
           estDuration = null;
           fullReady = null;
           $('dash').classList.remove('decoding');
@@ -2798,6 +2815,10 @@ if (import.meta.env.DEV) {
       return automation;
     },
     touchAutomation: () => (autoDirty = true),
+    cutRange(a: number, b: number) {
+      sel = [a, b];
+      cutSelection();
+    },
     nowPlaying: () => nowPlaying.active,
     planNext,
     timeline,

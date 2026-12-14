@@ -78,7 +78,9 @@ export class Backdrop {
   private last = performance.now();
   private lastDraw = 0;
   private running = false;
-  private reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Firefox repaints the big blurred layers on every frame they move, which
+  // made playback stutter there: it gets the same picture, standing still.
+  private reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /Firefox\//.test(navigator.userAgent);
   private rate = 0.35;
 
   constructor(
